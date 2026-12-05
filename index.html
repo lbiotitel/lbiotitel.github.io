@@ -683,7 +683,7 @@ var P = [
 },
 {
   id:'blog', name:'알고리즘 문제 풀이 및 이론 공부 블로그', kicker:'Blog · Algorithm', filter:'etc',
-  badge:'Naver Blog', meta:'꾸준히 기록 중',
+  badge:'Naver Blog',
   thumb:'assets/blog.svg', hero:'assets/blog.svg',
   summary:'알고리즘 문제를 풀고 풀이 과정과 자료구조, 알고리즘 이론을 정리하는 블로그입니다.',
   blog:'https://blog.naver.com/biotite135',
@@ -719,7 +719,7 @@ grid.innerHTML = P.map(function(p,i){
     : '<img src="'+p.thumb+'" alt="'+esc(p.name)+' 화면" loading="lazy" style="object-position:'+(p.thumbPos||'center')+'">';
   return '<article class="card rv" tabindex="0" role="link" data-id="'+p.id+'" data-f="'+p.filter+'" aria-label="'+esc(p.name)+' 자세히 보기">'
     + '<div class="img">'+media+'<span class="badge'+(p.hot?' hot':'')+'">'+esc(p.badge)+'</span>'+(p.video?'<span class="playbtn">'+ICON_PLAY+'</span>':'')+'</div>'
-    + '<div class="c-body"><div class="c-meta">'+esc(p.kicker)+' · '+esc(p.meta)+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.summary)+'</p>'
+    + '<div class="c-body"><div class="c-meta">'+esc(p.kicker)+(p.meta?' · '+esc(p.meta):'')+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.summary)+'</p>'
     + '<span class="more">'+(p.video?'영상과 개발 내용 보기 ':'자세히 보기 ')+ICON_ARROW+'</span></div></article>';
 }).join('');
 grid.querySelectorAll('.card').forEach(function(c){
