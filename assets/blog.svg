@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2a22"/><stop offset="1" stop-color="#151820"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#03c75a"/><stop offset="1" stop-color="#4cc9f0"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".05">
+    <path d="M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+  </g>
+  <!-- tree / graph -->
+  <g stroke="url(#g)" stroke-width="6" stroke-linecap="round" opacity=".9">
+    <path d="M940 150L820 300M940 150L1060 300M820 300L760 450M820 300L880 450M1060 300L1120 450"/>
+  </g>
+  <g fill="#151820" stroke="url(#g)" stroke-width="6">
+    <circle cx="940" cy="150" r="38"/><circle cx="820" cy="300" r="38"/><circle cx="1060" cy="300" r="38"/>
+    <circle cx="760" cy="450" r="38"/><circle cx="880" cy="450" r="38"/><circle cx="1120" cy="450" r="38"/>
+  </g>
+  <g font-family="Consolas,monospace" font-size="30" font-weight="700" fill="#eceef3" text-anchor="middle">
+    <text x="940" y="161">8</text><text x="820" y="311">3</text><text x="1060" y="311">10</text>
+    <text x="760" y="461">1</text><text x="880" y="461">6</text><text x="1120" y="461">14</text>
+  </g>
+  <!-- code -->
+  <g font-family="Consolas,monospace" font-size="34">
+    <text x="110" y="200" fill="#7c8294">// BFS</text>
+    <text x="110" y="256" fill="#4cc9f0">queue&lt;int&gt; q;</text>
+    <text x="110" y="312" fill="#eceef3">q.push(start);</text>
+    <text x="110" y="368" fill="#ff8a3d">while<tspan fill="#eceef3"> (!q.empty()) {</tspan></text>
+    <text x="150" y="424" fill="#eceef3">int cur = q.front();</text>
+    <text x="150" y="480" fill="#b8f35c">for<tspan fill="#eceef3"> (int nx : adj[cur])</tspan></text>
+    <text x="110" y="536" fill="#eceef3">}</text>
+  </g>
+  <text x="110" y="640" font-family="Consolas,monospace" font-size="40" font-weight="700" fill="url(#g)">O(N + E)</text>
+</svg>

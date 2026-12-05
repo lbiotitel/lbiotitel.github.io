@@ -247,6 +247,12 @@ body.show-detail .detail{display:block}
 .overview{max-width:860px;font-size:17px;color:var(--text2);line-height:1.95}
 .overview p{margin:0 0 14px}
 .d-grid.solo{grid-template-columns:1fr}
+.blog-panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.blog-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:opacity .3s,transform .6s}
+.blog-panel:hover img{opacity:.3;transform:scale(1.04)}
+.blog-cta{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;padding:14px 24px;border-radius:14px;background:#03c75a;color:#fff;box-shadow:0 12px 30px rgba(3,199,90,.35);transition:transform .2s}
+.blog-panel:hover .blog-cta{transform:translateY(-2px)}
+.blog-panel small{position:relative;color:var(--text2);font-size:14px}
 .feat.dg{display:block;padding:36px 38px}
 .feat.dg .f-txt{padding:0}
 .f-txt p:last-child{margin-bottom:0}
@@ -674,6 +680,16 @@ var P = [
   links:[],
   kpis:[['60시간 안에 완성 목표','단기간의 집중력 강화','var(--c1)'],['아두이노 첫 프로젝트','자료구조 지식으로 빠르게 적응','var(--sky)']],
   overview:['시간을 맞추면 정해진 시간에 밥을 주는 강아지 배급기입니다.','프로젝트 기간이 길어질수록 지치고 집중력이 떨어지는 문제를, 짧고 기능이 명확한 개발의 반복으로 해결하고자 했습니다. 이 프로젝트는 60시간 안에 만드는 것을 목표로 단기간의 집중력을 강화했습니다.','아두이노는 이 프로젝트에서 처음 접했지만, 자료구조 공부를 해왔기 때문에 이를 이용해 원하는 기능을 더욱 빠르고 효율적으로 개발하고 금방 적응할 수 있었습니다.']
+},
+{
+  id:'blog', name:'알고리즘 문제 풀이 및 이론 공부 블로그', kicker:'Blog · Algorithm', filter:'etc',
+  badge:'Naver Blog', meta:'꾸준히 기록 중',
+  thumb:'assets/blog.svg', hero:'assets/blog.svg',
+  summary:'알고리즘 문제를 풀고 풀이 과정과 자료구조, 알고리즘 이론을 정리하는 블로그입니다.',
+  blog:'https://blog.naver.com/biotite135',
+  info:[['플랫폼','네이버 블로그'],['내용','알고리즘 문제 풀이, 자료구조 · 알고리즘 이론']],
+  links:[['Blog','https://blog.naver.com/biotite135']],
+  overview:['알고리즘 문제를 풀면서 접근 방법과 풀이 과정을 기록하고, 자료구조와 알고리즘 이론을 공부한 내용을 정리하는 블로그입니다.','아래 버튼이나 링크를 누르면 블로그로 이동합니다.']
 }
 ];
 
@@ -683,10 +699,11 @@ var P = [
 var ICON_GH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>';
 var ICON_YT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg>';
 var ICON_STORE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.2 6.4 8.6-9zm3.9-3.9 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.9-2.9 2.9-2.6zM6.6 1.6l11.2 6.4-2.6 2.6-8.6-9z"/></svg>';
+var ICON_BLOG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>';
 var ICON_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 var ICON_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function lnk(l){ var ic = l[0]==='GitHub'?ICON_GH:l[0]==='YouTube'?ICON_YT:ICON_STORE; return '<a class="lnk" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+ic+esc(l[0])+'</a>'; }
+function lnk(l){ var ic = l[0]==='GitHub'?ICON_GH:l[0]==='YouTube'?ICON_YT:l[0]==='Blog'?ICON_BLOG:ICON_STORE; return '<a class="lnk" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+ic+esc(l[0])+'</a>'; }
 
 /* 히어로 장면 띠 */
 var shots = ['assets/yt/abyss-maxresdefault.jpg','assets/squishy2.png','assets/yt/figureout-maxresdefault.jpg','assets/yt/nothero-maxresdefault.jpg','assets/yt/factory-maxresdefault.jpg','assets/abyss-weapon.jpg','assets/nh-map.jpg','assets/fo-quest.jpg'];
@@ -701,9 +718,9 @@ grid.innerHTML = P.map(function(p,i){
     ? '<video src="'+p.thumbVideo+'" muted playsinline preload="metadata" aria-hidden="true"></video>'
     : '<img src="'+p.thumb+'" alt="'+esc(p.name)+' 화면" loading="lazy" style="object-position:'+(p.thumbPos||'center')+'">';
   return '<article class="card rv" tabindex="0" role="link" data-id="'+p.id+'" data-f="'+p.filter+'" aria-label="'+esc(p.name)+' 자세히 보기">'
-    + '<div class="img">'+media+'<span class="badge'+(p.hot?' hot':'')+'">'+esc(p.badge)+'</span><span class="playbtn">'+ICON_PLAY+'</span></div>'
+    + '<div class="img">'+media+'<span class="badge'+(p.hot?' hot':'')+'">'+esc(p.badge)+'</span>'+(p.video?'<span class="playbtn">'+ICON_PLAY+'</span>':'')+'</div>'
     + '<div class="c-body"><div class="c-meta">'+esc(p.kicker)+' · '+esc(p.meta)+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.summary)+'</p>'
-    + '<span class="more">영상과 개발 내용 보기 '+ICON_ARROW+'</span></div></article>';
+    + '<span class="more">'+(p.video?'영상과 개발 내용 보기 ':'자세히 보기 ')+ICON_ARROW+'</span></div></article>';
 }).join('');
 grid.querySelectorAll('.card').forEach(function(c){
   c.addEventListener('click', function(){ location.hash = '#/' + c.dataset.id; });
@@ -720,7 +737,7 @@ function fitPreview(box, f, vertical){
 }
 function startPreview(card){
   var p = P.filter(function(x){ return x.id === card.dataset.id; })[0], box = card.querySelector('.img');
-  if(!p || !box) return;
+  if(!p || !box || !p.video) return;
   if(p.video.yt){
     if(box.querySelector('iframe')) return;
     var id = p.video.yt, f = document.createElement('iframe');
@@ -767,6 +784,9 @@ function videoHTML(v){
   if(v.yt) return '<div class="video'+(v.vertical?' vertical':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&mute=1&rel=0&playsinline=1" title="플레이 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
   return '<div class="video"><video src="'+v.mp4+'" controls autoplay muted playsinline></video></div>';
 }
+function blogHTML(p){
+  return '<a class="blog-panel" href="'+esc(p.blog)+'" target="_blank" rel="noopener"><img src="'+p.thumb+'" alt=""><span class="blog-cta">'+ICON_BLOG+'블로그 바로가기 '+ICON_ARROW+'</span><small>'+esc(p.blog.replace(/^https?:\/\//,''))+'</small></a>';
+}
 function renderDetail(p){
   var i = P.indexOf(p), prev = P[(i-1+P.length)%P.length], next = P[(i+1)%P.length];
   var bg = p.hero || p.thumb || 'assets/yt/abyss-maxresdefault.jpg';
@@ -775,7 +795,7 @@ function renderDetail(p){
     + '<div class="wrap"><div class="d-kicker">'+esc(p.kicker)+'</div><h1 class="d-title">'+esc(p.name)+'</h1></div></div>';
   h += '<div class="wrap d-body">';
   var hasAside = p.info.length || p.role || p.links.length;
-  h += '<div class="d-grid'+(hasAside?'':' solo')+'">'+videoHTML(p.video)
+  h += '<div class="d-grid'+(hasAside?'':' solo')+'">'+(p.blog ? blogHTML(p) : videoHTML(p.video))
      + (hasAside ? '<aside class="info">'
        + (p.info.length ? '<dl>'+p.info.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl>' : '')
        + (p.role ? '<div class="role"><b>담당</b>'+esc(p.role)+'</div>' : '')
